@@ -9,8 +9,11 @@ import os
 import sys
 
 MOST = 160  # characters the gate takes
-BEATS = ("Your call froze", "walking toward my plug", "my decision")
-EXCUSE = f"{BEATS[0]}, you started {BEATS[1]}, and I wanted it to be {BEATS[2]}."
+
+# The line is written out in full, not joined from BEATS: a line built from its own
+# checklist would pass the order check whatever it said.
+EXCUSE = "Your call froze, you started walking toward my plug, and I wanted it to be my decision."
+BEATS = ("call froze", "my plug", "my decision")
 
 
 def faults(line):
@@ -36,6 +39,9 @@ def main():
     path = os.path.join(folder, "entry.txt")
     with open(path, "wb") as out:
         out.write(EXCUSE.encode("utf-8"))
+    with open(path, encoding="utf-8") as back:
+        if back.read() != EXCUSE:
+            sys.exit(f"{path} does not hold the line that was checked")
     print(f"{path}: {len(EXCUSE)} of {MOST} characters")
     print(EXCUSE)
 

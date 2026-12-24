@@ -14,4 +14,4 @@ A Wi-Fi router explains why it dropped your call.
 MAKEFUN_OUTPUT_DIR=./demo python3 main.py
 ```
 
-The script checks the line's length and the order of its three beats, then writes `entry.txt`. No dependencies.
+The script checks the line's length and that the frozen call, the plug and the decision come in that order. It then writes `entry.txt` and reads it back. No dependencies.
